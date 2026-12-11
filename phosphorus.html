@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phosphorus (P) — Nguyên Tố Hóa Học Số 15</title>
+  <style>
+    :root {
+      --bg-dark: #070a09;
+      --card-bg: #101614;
+      --border-color: #21302b;
+      --p-glow: #39ff88;
+      --p-red: #e63946;
+      --p-amber: #ff9f1c;
+      --text-main: #edf4f0;
+      --text-muted: #98aba2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      padding: 24px 16px 60px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(57, 255, 136, 0.1), transparent 55%);
+      transition: background-image 0.5s ease;
+    }
+
+    body.red-mode {
+      background-image: radial-gradient(circle at 50% 0%, rgba(230, 57, 70, 0.15), transparent 55%);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: rgba(57, 255, 136, 0.12);
+      color: var(--p-glow);
+      border: 1px solid rgba(57, 255, 136, 0.35);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(57, 255, 136, 0.35);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-top: 8px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Ô nguyên tố chuẩn bảng tuần hoàn */
+    .element-tile {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto 16px;
+      border: 2px solid var(--p-glow);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #13221c, #0a100d);
+      box-shadow: 0 0 25px rgba(57, 255, 136, 0.2), inset 0 0 15px rgba(57, 255, 136, 0.08);
+      transition: all 0.4s ease;
+    }
+
+    body.red-mode .element-tile {
+      border-color: var(--p-red);
+      background: linear-gradient(145deg, #261215, #11090a);
+      box-shadow: 0 0 25px rgba(230, 57, 70, 0.28), inset 0 0 15px rgba(230, 57, 70, 0.12);
+    }
+
+    .tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--p-glow);
+      transition: color 0.4s;
+    }
+
+    body.red-mode .tile-top {
+      color: #ff758f;
+    }
+
+    .tile-symbol {
+      font-size: 4.5rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 0 20px rgba(57, 255, 136, 0.5);
+      transition: text-shadow 0.4s;
+    }
+
+    body.red-mode .tile-symbol {
+      text-shadow: 0 0 20px rgba(230, 57, 70, 0.6);
+    }
+
+    .tile-bottom {
+      text-align: center;
+    }
+
+    .tile-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .tile-shells {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Mô hình nguyên tử SVG */
+    .atom-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    svg {
+      width: 240px;
+      height: 240px;
+      overflow: visible;
+    }
+
+    .orbit {
+      fill: none;
+      stroke: rgba(57, 255, 136, 0.22);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+    }
+
+    .nucleus {
+      fill: var(--p-glow);
+      filter: drop-shadow(0 0 10px var(--p-glow));
+      transition: fill 0.4s, filter 0.4s;
+    }
+
+    body.red-mode .nucleus {
+      fill: var(--p-red);
+      filter: drop-shadow(0 0 10px var(--p-red));
+    }
+
+    .electron {
+      fill: #80ffea;
+      filter: drop-shadow(0 0 5px #80ffea);
+    }
+
+    .electron-valence {
+      fill: var(--p-amber);
+      filter: drop-shadow(0 0 6px var(--p-amber));
+    }
+
+    .spin-1 { transform-origin: 120px 120px; animation: spin 7s linear infinite; }
+    .spin-2 { transform-origin: 120px 120px; animation: spin 11s linear infinite reverse; }
+    .spin-3 { transform-origin: 120px 120px; animation: spin 15s linear infinite; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .btn-sim {
+      margin-top: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--p-glow);
+      background: rgba(57, 255, 136, 0.12);
+      color: var(--p-glow);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-sim:hover {
+      background: var(--p-glow);
+      color: #070a09;
+    }
+
+    body.red-mode .btn-sim {
+      border-color: #ff758f;
+      background: rgba(230, 57, 70, 0.18);
+      color: #ffccd5;
+    }
+
+    body.red-mode .btn-sim:hover {
+      background: var(--p-red);
+      color: #fff;
+    }
+
+    .sim-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      text-align: center;
+      min-height: 42px;
+    }
+
+    /* Bảng thông số */
+    h2 {
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      color: #ffffff;
+      border-left: 4px solid var(--p-glow);
+      padding-left: 12px;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .spec-item {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .spec-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .spec-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 4px;
+      color: #fff;
+    }
+
+    /* So sánh thù hình */
+    .allotrope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .allotrope-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .allotrope-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .white-title { color: var(--p-glow); }
+    .red-title { color: #ff6b7a; }
+
+    .allotrope-card ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    .allotrope-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Phương trình phản ứng */
+    .eq-list {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .eq-item {
+      background: rgba(57, 255, 136, 0.04);
+      border: 1px solid rgba(57, 255, 136, 0.18);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eq-formula {
+      font-family: "Courier New", Courier, monospace;
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: #a7ffcb;
+    }
+
+    .eq-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Ứng dụng & Lịch sử */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    ul.clean-list {
+      padding-left: 18px;
+      color: var(--text-muted);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    ul.clean-list strong {
+      color: var(--text-main);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Chu kỳ 3 • Nhóm VA (15) • Phi kim</div>
+      <h1>PHOSPHORUS (PHOTPHO)</h1>
+      <p class="subtitle">Nguyên tố mang ánh sáng trong bóng tối — Nền tảng của phân bón nông nghiệp và phân tử sự sống ATP, DNA</p>
+    </header>
+
+    <section class="hero-grid">
+      <div class="card" style="display:flex; flex-direction:column; justify-content:center; align-items:center;">
+        <div class="element-tile">
+          <div class="tile-top">
+            <span>15</span>
+            <span>30,974</span>
+          </div>
+          <div class="tile-symbol">P</div>
+          <div class="tile-bottom">
+            <div class="tile-name">Phosphorus</div>
+            <div class="tile-shells">2 • 8 • 5</div>
+          </div>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-muted); text-align:center;">
+          Cấu hình electron: <strong>[Ne] 3s² 3p³</strong><br>
+          Số oxi hóa phổ biến: <strong>-3, 0, +3, +5</strong>
+        </p>
+      </div>
+
+      <div class="card atom-box">
+        <svg viewBox="0 0 240 240" aria-label="Mô hình nguyên tử Phosphorus">
+          <circle class="orbit" cx="120" cy="120" r="36" />
+          <circle class="orbit" cx="120" cy="120" r="68" />
+          <circle class="orbit" cx="120" cy="120" r="102" />
+          <circle class="nucleus" cx="120" cy="120" r="16" />
+          <text x="120" y="124" text-anchor="middle" fill="#070a09" font-size="11" font-weight="800">15p+</text>
+
+          <!-- Lớp 1: 2e -->
+          <g class="spin-1">
+            <circle class="electron" cx="120" cy="84" r="4" />
+            <circle class="electron" cx="120" cy="156" r="4" />
+          </g>
+
+          <!-- Lớp 2: 8e -->
+          <g class="spin-2">
+            <circle class="electron" cx="120" cy="52" r="4" />
+            <circle class="electron" cx="168" cy="72" r="4" />
+            <circle class="electron" cx="188" cy="120" r="4" />
+            <circle class="electron" cx="168" cy="168" r="4" />
+            <circle class="electron" cx="120" cy="188" r="4" />
+            <circle class="electron" cx="72" cy="168" r="4" />
+            <circle class="electron" cx="52" cy="120" r="4" />
+            <circle class="electron" cx="72" cy="72" r="4" />
+          </g>
+
+          <!-- Lớp 3 (hóa trị): 5e -->
+          <g class="spin-3">
+            <circle class="electron-valence" cx="120" cy="18" r="5" />
+            <circle class="electron-valence" cx="217" cy="88" r="5" />
+            <circle class="electron-valence" cx="180" cy="202" r="5" />
+            <circle class="electron-valence" cx="60" cy="202" r="5" />
+            <circle class="electron-valence" cx="23" cy="88" r="5" />
+          </g>
+        </svg>
+        <button class="btn-sim" id="toggleBtn" onclick="toggleAllotrope()">Chuyển sang Photpho Đỏ (Pₙ)</button>
+        <div class="sim-status" id="simStatus">
+          <strong>Photpho Trắng (P₄):</strong> Phát quang xanh lục yếu trong bóng tối, tự bốc cháy trong không khí trên 30°C.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-bottom: 28px;">
+      <h2>Thông Số Vật Lý & Hóa Học</h2>
+      <div class="specs-grid">
+        <div class="spec-item">
+          <div class="spec-label">Nguyên tử khối</div>
+          <div class="spec-value">30,974 u</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Độ âm điện (Pauling)</div>
+          <div class="spec-value">2,19</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Nhiệt độ nóng chảy (P trắng)</div>
+          <div class="spec-value">44,15 °C</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Nhiệt độ sôi</div>
+          <div class="spec-value">280,5 °C</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Khối lượng riêng</div>
+          <div class="spec-value">1,82 g/cm³ (trắng) / 2,34 g/cm³ (đỏ)</div>
+        </div>
+        <div class="spec-item">
+          <div class="spec-label">Trạng thái tự nhiên</div>
+          <div class="spec-value">Chỉ tồn tại dạng hợp chất (Quặng Apatit)</div>
+        </div>
+      </div>
+
+      <h2>Hai Dạng Thù Hình Phổ Biến</h2>
+      <div class="allotrope-grid">
+        <div class="allotrope-card">
+          <h3 class="white-title">1. Photpho Trắng (P₄)</h3>
+          <ul>
+            <li>Cấu trúc mạng phân tử gồm các tứ diện đều P₄ liên kết yếu.</li>
+            <li>Chất rắn mềm như sáp, không tan trong nước, rất độc.</li>
+            <li>Tự bốc cháy ở nhiệt độ thấp (~30–40°C) nên phải bảo quản ngâm dưới nước.</li>
+          </ul>
+        </div>
+        <div class="allotrope-card">
+          <h3 class="red-title">2. Photpho Đỏ (Pₙ)</h3>
+          <ul>
+            <li>Cấu trúc polime mạch dài bền vững, thu được khi đun nóng P trắng ở 250°C không có không khí.</li>
+            <li>Bột màu đỏ thẫm, bền ở điều kiện thường, không phát quang, không độc.</li>
+            <li>Chỉ bốc cháy ở nhiệt độ trên 250°C, an toàn hơn nhiều so với P trắng.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Phương Trình Phản Ứng Tiêu Biểu</h2>
+      <div class="eq-list">
+        <div class="eq-item">
+          <span class="eq-formula">4P + 5O₂ (dư) → 2P₂O₅</span>
+          <span class="eq-desc">Cháy sáng tạo khói trắng điphotpho pentaoxit (t°)</span>
+        </div>
+        <div class="eq-item">
+          <span class="eq-formula">2P + 3Cl₂ (thiếu) → 2PCl₃</span>
+          <span class="eq-desc">Tác dụng với phi kim mạnh tạo photpho triclorua</span>
+        </div>
+        <div class="eq-item">
+          <span class="eq-formula">6P + 5KClO₃ → 3P₂O₅ + 5KCl</span>
+          <span class="eq-desc">Phản ứng ma sát trên vỏ bao diêm an toàn (t°)</span>
+        </div>
+        <div class="eq-item">
+          <span class="eq-formula">3Ca + 2P → Ca₃P₂</span>
+          <span class="eq-desc">Thể hiện tính oxi hóa khi tác dụng với kim loại hoạt động (t°)</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h2>Ứng Dụng Thực Tiễn</h2>
+          <ul class="clean-list">
+            <li><strong>Sản xuất phân bón:</strong> Hơn 85% photpho khai thác dùng điều chế axit H₃PO₄ và phân lân (supephotphat, NPK).</li>
+            <li><strong>Vỏ bao diêm:</strong> Photpho đỏ kết hợp với bột thủy tinh tạo ma sát đánh lửa an toàn.</li>
+            <li><strong>Vai trò sinh học:</strong> Thành phần không thể thiếu của DNA, RNA, màng tế bào và phân tử năng lượng ATP.</li>
+            <li><strong>Luyện kim & Điện tử:</strong> Chế tạo hợp kim đồng photpho và chất bán dẫn pha tạp loại n.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Lịch Sử Khám Phá (1669)</h2>
+          <ul class="clean-list">
+            <li><strong>Nhà giả kim Hennig Brand:</strong> Năm 1669 tại Hamburg (Đức), ông chưng cất nước tiểu cô đặc để tìm "hòn đá triết học" biến kim loại thành vàng.</li>
+            <li><strong>Ánh sáng kỳ lạ:</strong> Thay vì vàng, ông thu được chất sáp trắng tự phát sáng trong bóng tối và đặt tên là <em>Phosphorus</em> (tiếng Hy Lạp nghĩa là "người mang ánh sáng").</li>
+            <li><strong>Dấu mốc hóa học:</strong> Đây là nguyên tố đầu tiên được phát hiện trong thời kỳ hiện đại mà người tìm ra được ghi danh rõ ràng.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Tài liệu học tập Hóa học • Nguyên tố Phosphorus (Z = 15) • Chu kỳ 3
+    </footer>
+  </div>
+
+  <script>
+    let isRed = false;
+    function toggleAllotrope() {
+      isRed = !isRed;
+      const body = document.body;
+      const btn = document.getElementById("toggleBtn");
+      const status = document.getElementById("simStatus");
+
+      if (isRed) {
+        body.classList.add("red-mode");
+        btn.textContent = "Chuyển về Photpho Trắng (P₄)";
+        status.innerHTML = "<strong>Photpho Đỏ (Pₙ):</strong> Cấu trúc polime bền vững, không phát quang, không độc, dùng làm vỏ bao diêm an toàn.";
+      } else {
+        body.classList.remove("red-mode");
+        btn.textContent = "Chuyển sang Photpho Đỏ (Pₙ)";
+        status.innerHTML = "<strong>Photpho Trắng (P₄):</strong> Phát quang xanh lục yếu trong bóng tối, tự bốc cháy trong không khí trên 30°C.";
+      }
+    }
+  </script>
+</body>
+</html>
